@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Interactiva — Integración Trigonométrica</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+/* ═══════════════════ VARIABLES ═══════════════════ */
+:root{
+  --bg:#f5f3ef;
+  --bg2:#edeae4;
+  --bg3:#e4e0d8;
+  --white:#ffffff;
+  --ink:#1a1714;
+  --ink2:#3d3830;
+  --muted:#7a7268;
+  --border:#d4cfc6;
+  --border2:#c2bdb3;
+
+  --blue:#1e5fa8;
+  --blue-lt:#e8f0fb;
+  --blue-mid:#4a86d4;
+  --green:#1a7a4a;
+  --green-lt:#e5f5ed;
+  --red:#b93030;
+  --red-lt:#fceaea;
+  --amber:#9a6200;
+  --amber-lt:#fef5e0;
+  --purple:#5b3fa0;
+  --purple-lt:#f0ecfb;
+  --teal:#1a7070;
+  --teal-lt:#e5f5f5;
+
+  --serif:'Syne',sans-serif;
+  --body:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+
+  --r:10px;
+  --r-lg:16px;
+  --shadow:0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;}
+
+/* ═══════════════════ PROGRESS BAR ═══════════════════ */
+#progress-bar{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  width:0%;z-index:9999;transition:width .3s;
+}
+
+/* ═══════════════════ HEADER ═══════════════════ */
+.header{
+  background:var(--ink);
+  color:white;
+  padding:56px 0 48px;
+  position:relative;
+  overflow:hidden;
+}
+.header::after{
+  content:'∫';
+  position:absolute;
+  right:60px;top:50%;transform:translateY(-50%);
+  font-size:220px;font-family:var(--serif);
+  color:rgba(255,255,255,0.04);
+  pointer-events:none;line-height:1;
+}
+.hinner{max-width:860px;margin:0 auto;padding:0 32px;}
+.h-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.7);
+  font-size:12px;font-weight:500;letter-spacing:1.5px;
+  text-transform:uppercase;padding:6px 14px;border-radius:20px;
+  margin-bottom:20px;
+}
+.header h1{
+  font-family:var(--serif);
+  font-size:clamp(2rem,5vw,3.4rem);
+  font-weight:800;
+  line-height:1.1;
+  margin-bottom:16px;
+}
+.header h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,#7eb8ff,#c4a8ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.header p{color:rgba(255,255,255,0.55);font-size:16px;max-width:600px;margin-bottom:28px;}
+.header-stats{
+  display:flex;gap:24px;flex-wrap:wrap;
+}
+.hstat{
+  display:flex;align-items:center;gap:8px;
+  color:rgba(255,255,255,0.5);font-size:13px;
+}
+.hstat strong{color:rgba(255,255,255,0.9);}
+
+/* ═══════════════════ NAV PILLS ═══════════════════ */
+.nav-sticky{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,243,239,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:12px 0;
+}
+.nav-inner{
+  max-width:860px;margin:0 auto;padding:0 32px;
+  display:flex;gap:8px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.npill{
+  font-size:13px;font-weight:500;
+  padding:7px 16px;
+  border-radius:20px;
+  border:1.5px solid var(--border);
+  background:var(--white);
+  color:var(--muted);
+  cursor:pointer;white-space:nowrap;
+  transition:all .2s;
+}
+.npill:hover{border-color:var(--blue-mid);color:var(--blue);}
+.npill.active{background:var(--ink);color:white;border-color:var(--ink);}
+
+/* ═══════════════════ MAIN LAYOUT ═══════════════════ */
+.wrap{max-width:860px;margin:0 auto;padding:0 32px;}
+.section{padding:56px 0 40px;border-bottom:1px solid var(--border);}
+.section:last-child{border-bottom:none;padding-bottom:80px;}
+
+.section-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:12px;
+}
+.eyebrow-num{
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  background:var(--ink);color:white;
+  padding:3px 9px;border-radius:4px;letter-spacing:1px;
+}
+.eyebrow-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;}
+.section h2{
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,3vw,2.2rem);
+  font-weight:700;color:var(--ink);
+  margin-bottom:10px;line-height:1.2;
+}
+.section-lead{color:var(--muted);font-size:15.5px;margin-bottom:32px;max-width:700px;}
+
+/* ═══════════════════ CARDS ═══════════════════ */
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:24px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+.card-h{
+  font-family:var(--serif);font-size:17px;font-weight:700;
+  color:var(--ink);margin-bottom:12px;
+}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0;}
+
+/* ═══════════════════ FORMULA BOX ═══════════════════ */
+.fbox{
+  background:var(--bg);
+  border:1px solid var(--border2);
+  border-left:4px solid var(--blue);
+  border-radius:var(--r);
+  padding:18px 22px;
+  margin:14px 0;
+  overflow-x:auto;
+}
+.fbox.green{border-left-color:var(--green);}
+.fbox.purple{border-left-color:var(--purple);}
+.fbox.amber{border-left-color:var(--amber);}
+.fbox.teal{border-left-color:var(--teal);}
+.fbox.red{border-left-color:var(--red);}
+
+/* ═══════════════════ CALLOUT ═══════════════════ */
+.callout{
+  display:flex;gap:14px;
+  border-radius:var(--r);
+  padding:16px 20px;
+  margin:16px 0;
+  font-size:15px;
+}
+.callout-icon{font-size:20px;flex-shrink:0;line-height:1.4;}
+.callout.info{background:var(--blue-lt);border:1px solid #c2d8f8;}
+.callout.ok{background:var(--green-lt);border:1px solid #b8e4ce;}
+.callout.warn{background:var(--amber-lt);border:1px solid #f5dcaa;}
+.callout.error{background:var(--red-lt);border:1px solid #f2bdbd;}
+
+/* ═══════════════════ TABLE ═══════════════════ */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border);margin:16px 0;}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+th{
+  background:var(--bg2);color:var(--muted);
+  font-size:11px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;padding:12px 16px;text-align:left;
+  border-bottom:1px solid var(--border);
+}
+td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg);}
+td code{font-family:var(--mono);font-size:13px;background:var(--bg2);padding:2px 7px;border-radius:4px;color:var(--blue);}
+
+/* ═══════════════════ STEP LIST ═══════════════════ */
+.steps{counter-reset:stp;margin:16px 0;}
+.step{display:flex;gap:16px;margin-bottom:18px;align-items:flex-start;}
+.snum{
+  counter-increment:stp;
+  min-width:34px;height:34px;border-radius:50%;
+  background:var(--blue);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:500;
+  flex-shrink:0;margin-top:2px;
+}
+.snum::before{content:counter(stp);}
+.scontent{flex:1;}
+.slabel{font-weight:600;color:var(--ink);font-size:15px;margin-bottom:4px;}
+.stext{color:var(--muted);font-size:14.5px;}
+
+/* ═══════════════════ ACCORDION ═══════════════════ */
+.accord{
+  border:1.5px solid var(--border);
+  border-radius:var(--r-lg);
+  margin-bottom:14px;
+  overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+.accord:hover{border-color:var(--border2);box-shadow:var(--shadow);}
+.accord-head{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 20px;
+  cursor:pointer;user-select:none;
+  background:var(--white);
+  transition:background .15s;
+}
+.accord-head:hover{background:var(--bg);}
+.accord-badge{
+  font-size:11px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:4px 12px;border-radius:20px;flex-shrink:0;
+}
+.badge-b{background:var(--blue-lt);color:var(--blue);}
+.badge-m{background:var(--amber-lt);color:var(--amber);}
+.badge-a{background:var(--red-lt);color:var(--red);}
+.accord-title{flex:1;font-weight:600;font-size:15px;}
+.accord-arrow{color:var(--muted);font-size:20px;transition:transform .3s;line-height:1;font-weight:300;}
+.accord-body{display:none;padding:24px;border-top:1px solid var(--border);background:var(--white);}
+.accord-body.open{display:block;}
+
+/* ═══════════════════ EJERCICIOS INTERACTIVOS ═══════════════════ */
+.quiz-wrap{margin-top:40px;}
+.quiz-h{
+  font-family:var(--serif);font-size:1.4rem;font-weight:700;
+  margin-bottom:6px;color:var(--ink);
+}
+.quiz-sub{color:var(--muted);font-size:14.5px;margin-bottom:28px;}
+
+/* Múltiple opción */
+.qcard{
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:28px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+  transition:border-color .2s;
+}
+.qcard.correct{border-color:var(--green);background:var(--green-lt);}
+.qcard.wrong{border-color:var(--red);background:var(--red-lt);}
+
+.q-number{
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  color:var(--muted);letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.q-text{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:20px;line-height:1.5;}
+.q-formula{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 18px;
+  margin-bottom:18px;font-size:17px;
+  text-align:center;
+}
+
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--bg);
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  padding:14px 16px;
+  cursor:pointer;
+  transition:all .2s;
+  font-size:15px;
+}
+.opt:hover{border-color:var(--blue-mid);background:var(--blue-lt);}
+.opt.selected{border-color:var(--blue);background:var(--blue-lt);}
+.opt.correct-opt{border-color:var(--green)!important;background:var(--green-lt)!important;}
+.opt.wrong-opt{border-color:var(--red)!important;background:var(--red-lt)!important;}
+.opt.disabled{cursor:not-allowed;pointer-events:none;}
+.opt-letter{
+  min-width:28px;height:28px;border-radius:50%;
+  background:var(--border);color:var(--muted);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:12px;font-weight:600;
+  flex-shrink:0;transition:all .2s;
+}
+.opt.selected .opt-letter{background:var(--blue);color:white;}
+.opt.correct-opt .opt-letter{background:var(--green);color:white;}
+.opt.wrong-opt .opt-letter{background:var(--red);color:white;}
+.opt-text{flex:1;line-height:1.5;}
+
+.q-btn{
+  font-family:var(--body);font-size:14px;font-weight:600;
+  padding:10px 24px;border-radius:var(--r);
+  border:none;cursor:pointer;transition:all .2s;
+}
+.q-btn.check{background:var(--blue);color:white;}
+.q-btn.check:hover{background:#1550a0;}
+.q-btn.check:disabled{background:var(--border);color:var(--muted);cursor:not-allowed;}
+.q-btn.next{background:var(--ink);color:white;margin-left:8px;}
+.q-btn.next:hover{background:#333;}
+
+.feedback{
+  border-radius:var(--r);padding:14px 18px;
+  margin-top:14px;font-size:14.5px;
+  display:none;
+  animation:slideIn .3s ease;
+}
+.feedback.show{display:block;}
+.feedback.ok{background:var(--green-lt);border:1px solid #b8e4ce;color:var(--green);}
+.feedback.fail{background:var(--red-lt);border:1px solid #f2bdbd;color:var(--red);}
+.feedback-title{font-weight:700;margin-bottom:4px;font-size:15px;}
+.feedback-body{color:var(--ink2);font-size:14px;line-height:1.6;}
+
+/* Fill-in-the-blank */
+.fill-wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0;font-size:16px;}
+.blank-input{
+  border:none;border-bottom:2.5px solid var(--blue-mid);
+  background:transparent;
+  font-family:var(--mono);font-size:15px;
+  color:var(--ink);min-width:140px;text-align:center;
+  padding:4px 8px;outline:none;
+  transition:border-color .2s;
+}
+.blank-input:focus{border-bottom-color:var(--blue);}
+.blank-input.correct-fill{border-bottom-color:var(--green);color:var(--green);}
+.blank-input.wrong-fill{border-bottom-color:var(--red);color:var(--red);}
+
+/* Drag-and-drop matching */
+.match-wrap{margin:16px 0;}
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.match-col-h{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.drag-item{
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  padding:12px 16px;
+  margin-bottom:8px;
+  cursor:grab;
+  font-size:14px;
+  font-family:var(--mono);
+  transition:all .2s;
+  user-select:none;
+}
+.drag-item:hover{border-color:var(--blue-mid);box-shadow:var(--shadow);}
+.drag-item.dragging{opacity:.5;cursor:grabbing;}
+.drop-zone{
+  background:var(--bg);
+  border:2px dashed var(--border2);
+  border-radius:var(--r);
+  padding:12px 16px;
+  margin-bottom:8px;
+  min-height:48px;
+  font-size:14px;
+  transition:all .2s;
+  display:flex;align-items:center;
+}
+.drop-zone.drag-over{border-color:var(--blue);background:var(--blue-lt);}
+.drop-zone.filled{border-style:solid;border-color:var(--border);}
+.drop-zone .def-text{color:var(--muted);font-size:13px;}
+
+/* Score card */
+.score-card{
+  background:linear-gradient(135deg,var(--ink),#2a2520);
+  color:white;border-radius:var(--r-lg);
+  padding:32px;text-align:center;
+  margin-top:24px;display:none;
+}
+.score-card.show{display:block;animation:fadeIn .4s ease;}
+.score-num{font-family:var(--serif);font-size:64px;font-weight:800;line-height:1;}
+.score-label{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:16px;letter-spacing:1px;text-transform:uppercase;}
+.score-msg{font-size:16px;color:rgba(255,255,255,.8);margin-bottom:24px;}
+.retry-btn{
+  background:white;color:var(--ink);
+  border:none;font-family:var(--body);font-size:14px;font-weight:700;
+  padding:12px 32px;border-radius:var(--r);cursor:pointer;
+  transition:opacity .2s;
+}
+.retry-btn:hover{opacity:.9;}
+
+/* Progress indicator */
+.q-progress{
+  display:flex;align-items:center;gap:12px;margin-bottom:24px;
+}
+.q-dots{display:flex;gap:6px;}
+.qdot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:all .3s;}
+.qdot.done-ok{background:var(--green);}
+.qdot.done-fail{background:var(--red);}
+.qdot.current{background:var(--blue);transform:scale(1.3);}
+.q-count{font-size:13px;color:var(--muted);}
+
+/* Glosario */
+.glos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0;}
+.glos-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:18px;
+  transition:box-shadow .2s,border-color .2s;
+}
+.glos-card:hover{box-shadow:var(--shadow);border-color:var(--border2);}
+.glos-term{
+  font-family:var(--serif);font-size:15px;font-weight:700;
+  color:var(--blue);margin-bottom:8px;
+}
+.glos-def{font-size:13.5px;color:var(--muted);line-height:1.6;}
+
+/* Ensayo */
+.essay-card{
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:24px;margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+.essay-num{
+  font-family:var(--mono);font-size:11px;
+  background:var(--purple-lt);color:var(--purple);
+  display:inline-block;padding:3px 10px;border-radius:4px;
+  margin-bottom:10px;font-weight:600;letter-spacing:.5px;
+}
+.essay-q{font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:12px;}
+.essay-ta{
+  width:100%;border:1.5px solid var(--border);
+  border-radius:var(--r);padding:12px 16px;
+  font-family:var(--body);font-size:14px;
+  background:var(--bg);color:var(--ink);
+  resize:vertical;min-height:100px;
+  outline:none;transition:border-color .2s;
+  line-height:1.6;
+}
+.essay-ta:focus{border-color:var(--blue);}
+.essay-hint{
+  font-size:13px;color:var(--muted);
+  margin-top:8px;padding:10px 14px;
+  background:var(--bg2);border-radius:6px;
+  display:none;
+}
+.essay-hint.show{display:block;}
+.hint-btn{
+  font-size:13px;font-weight:600;color:var(--blue);
+  background:none;border:1px solid var(--blue);
+  padding:5px 14px;border-radius:var(--r);cursor:pointer;
+  margin-top:10px;transition:all .2s;
+}
+.hint-btn:hover{background:var(--blue-lt);}
+
+/* Animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease;}
+
+p{color:var(--muted);font-size:15px;margin-bottom:10px;line-height:1.75;}
+p strong{color:var(--ink);}
+code{font-family:var(--mono);font-size:13px;background:var(--bg2);padding:2px 7px;border-radius:4px;color:var(--blue);}
+
+.divider{border:none;border-top:1px solid var(--border);margin:32px 0;}
+
+@media(max-width:640px){
+  .hinner,.wrap,.nav-inner{padding:0 16px;}
+  .match-cols{grid-template-columns:1fr;}
+  .header::after{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header class="header">
+  <div class="hinner">
+    <div class="h-tag">📐 Guía de Estudio Interactiva</div>
+    <h1>Integración de Potencias de<br><em>Funciones Trigonométricas</em></h1>
+    <p>Teoría completa + cuestionario de repaso + ejercicios prácticos con retroalimentación inmediata + glosario.</p>
+    <div class="header-stats">
+      <div class="hstat">📚 <strong>5 secciones</strong> de teoría</div>
+      <div class="hstat">🎯 <strong>10 preguntas</strong> de repaso</div>
+      <div class="hstat">⚡ <strong>12 ejercicios</strong> interactivos</div>
+      <div class="hstat">📖 <strong>8 términos</strong> en glosario</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav class="nav-sticky">
+  <div class="nav-inner">
+    <button class="npill active" onclick="goTo('s1')">01 Fundamentos</button>
+    <button class="npill" onclick="goTo('s2')">02 Los 3 Casos</button>
+    <button class="npill" onclick="goTo('s3')">03 Aplicaciones</button>
+    <button class="npill" onclick="goTo('s4')">04 Errores Comunes</button>
+    <button class="npill" onclick="goTo('s5')">05 Cuestionario</button>
+    <button class="npill" onclick="goTo('s6')">06 Práctica</button>
+    <button class="npill" onclick="goTo('s7')">07 Ensayo</button>
+    <button class="npill" onclick="goTo('s8')">08 Glosario</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ═══════════════════ S1: FUNDAMENTOS ═══════════════════ -->
+<section class="section" id="s1">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">01</span>
+    <span class="eyebrow-label">Fundamentos</span>
+  </div>
+  <h2>¿Qué son y para qué sirven?</h2>
+  <p class="section-lead">Las funciones trigonométricas modelan fenómenos periódicos. Elevarlas a potencias e integrarlas nos permite calcular intensidades acumuladas, energías y promedios en ciclos.</p>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-h">¿Qué modelan?</div>
+      <ul style="list-style:none;color:var(--muted);font-size:15px;line-height:2.2;">
+        <li>🌊 <strong>Señales y ondas</strong> — radio, audio, luz</li>
+        <li>📡 <strong>Tráfico de datos</strong> — redes y servidores</li>
+        <li>⚙️ <strong>Vibraciones</strong> — maquinaria industrial</li>
+        <li>📈 <strong>Patrones repetitivos</strong> — series de tiempo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-h">¿Qué calculamos?</div>
+      <ul style="list-style:none;color:var(--muted);font-size:15px;line-height:2.2;">
+        <li>⚡ <strong>Energía total</strong> en un intervalo</li>
+        <li>📊 <strong>Promedios</strong> sobre un ciclo</li>
+        <li>💰 <strong>Costos acumulados</strong> de producción</li>
+        <li>🖥️ <strong>Uso acumulado</strong> de sistemas</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">La forma general que estudiamos</div>
+    <div class="fbox">
+      \[\int \sin^m(x)\,\cos^n(x)\,dx \qquad \int \tan^n(x)\,dx \qquad \int \sec^n(x)\,dx\]
+    </div>
+    <p>El reto: <strong>no existe una fórmula única</strong>. La estrategia es <em>transformar</em> la integral usando identidades trigonométricas hasta obtener algo integrable directamente.</p>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">💡</span>
+    <div><strong>Idea central:</strong> El objetivo siempre es convertir la integral original en una integral polinómica o en una forma estándar mediante sustitución de variable. Las identidades trigonométricas son el mecanismo de transformación.</div>
+  </div>
+
+  <h3 style="font-family:var(--serif);font-size:1.2rem;font-weight:700;margin:28px 0 16px;">Identidades Esenciales</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Identidad</th><th>Fórmula</th><th>Uso principal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pitagórica base</strong></td><td><code>sin²x + cos²x = 1</code></td><td>Sustituir sin² o cos² en potencias mixtas</td></tr>
+        <tr><td><strong>Reducción sin²</strong></td><td><code>sin²x = (1−cos 2x) / 2</code></td><td>Potencias pares de seno</td></tr>
+        <tr><td><strong>Reducción cos²</strong></td><td><code>cos²x = (1+cos 2x) / 2</code></td><td>Potencias pares de coseno</td></tr>
+        <tr><td><strong>Tangente-secante</strong></td><td><code>tan²x = sec²x − 1</code></td><td>Integrales de tan^n y sec^n</td></tr>
+        <tr><td><strong>Producto sin·cos</strong></td><td><code>sin x cos x = sin(2x) / 2</code></td><td>Simplificar productos, potencias pares</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout ok">
+    <span class="callout-icon">✅</span>
+    <div><strong>Regla mnemotécnica:</strong> Para recordar las identidades de reducción: <code>sin² → (1 <span style="color:var(--red)">−</span> cos2x)/2</code> y <code>cos² → (1 <span style="color:var(--green)">+</span> cos2x)/2</code>. Seno lleva el signo <strong>menos</strong>, coseno lleva el signo <strong>más</strong>.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════ S2: LOS 3 CASOS ═══════════════════ -->
+<section class="section" id="s2">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">02</span>
+    <span class="eyebrow-label">Los 3 Casos</span>
+  </div>
+  <h2>Estrategia según el tipo de integral</h2>
+  <p class="section-lead">La clasificación se basa en la paridad de los exponentes. Identifica el caso y aplica el método correspondiente.</p>
+
+  <!-- CASO 1 -->
+  <div class="accord" id="caso1">
+    <div class="accord-head" onclick="togAcc('caso1')">
+      <span class="accord-badge badge-b">Caso 1</span>
+      <span class="accord-title">Potencia impar de seno o coseno</span>
+      <span class="accord-arrow" id="caso1-arr">+</span>
+    </div>
+    <div class="accord-body" id="caso1-body">
+      <p>Se aplica cuando <strong>m o n es impar</strong> en \(\int\sin^m x\cos^n x\,dx\).</p>
+      <div class="fbox">
+        \[\text{Si } m \text{ es impar} \Rightarrow u = \cos x \qquad \text{Si } n \text{ es impar} \Rightarrow u = \sin x\]
+      </div>
+      <div class="steps">
+        <div class="step"><div class="snum"></div><div class="scontent"><div class="slabel">Separar un factor</div><div class="stext">Escribe la función impar como: (potencia−1 par) × (un factor). Ej: sin³x = sin²x · sinx</div></div></div>
+        <div class="step"><div class="snum"></div><div class="scontent"><div class="slabel">Convertir con identidad pitagórica</div><div class="stext">Reemplaza la potencia par restante usando sin²x = 1−cos²x (o cos²x = 1−sin²x). Todo queda en una sola función.</div></div></div>
+        <div class="step"><div class="snum"></div><div class="scontent"><div class="slabel">Sustitución de variable</div><div class="stext">Sea u = cos(x) → du = −sin(x)dx. La integral se convierte en un polinomio en u.</div></div></div>
+        <div class="step"><div class="snum"></div><div class="scontent"><div class="slabel">Integrar y revertir</div><div class="stext">Aplica la regla de potencias ∫u^k du = u^(k+1)/(k+1)+C y sustituye u = cos(x).</div></div></div>
+      </div>
+      <div class="fbox green">
+        <strong>Ejemplo desarrollado:</strong><br><br>
+        \[\int\sin^3x\,dx = \int\sin^2x\cdot\sin x\,dx = \int(1-\cos^2x)\sin x\,dx\]
+        Sea \(u = \cos x\), \(du = -\sin x\,dx\):<br>
+        \[= -\int(1-u^2)\,du = -u + \frac{u^3}{3} + C = -\cos x + \frac{\cos^3 x}{3} + C\]
+      </div>
+    </div>
+  </div>
+
+  <!-- CASO 2 -->
+  <div class="accord" id="caso2">
+    <div class="accord-head" onclick="togAcc('caso2')">
+      <span class="accord-badge badge-m">Caso 2</span>
+      <span class="accord-title">Ambas potencias pares de seno y coseno</span>
+      <span class="accord-arrow" id="caso2-arr">+</span>
+    </div>
+    <div class="accord-body" id="caso2-body">
+      <p>Se aplica cuando <strong>m y n son ambos pares</strong>. No se puede separar un factor, así que reducimos los exponentes.</p>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div>Si después de aplicar las identidades todavía aparece <code>cos²(kx)</code>, aplica la identidad nuevamente. El proceso es recursivo hasta que todos los términos tengan exponente 1.</div>
+      </div>
+      <div class="fbox amber">
+        <strong>Identidades de reducción de potencias (obligatorias):</strong><br><br>
+        \[\sin^2x = \frac{1-\cos(2x)}{2} \qquad \cos^2x = \frac{1+\cos(2x)}{2}\]
+        \[\sin^2x\cos^2x = \frac{\sin^2(2x)}{4} = \frac{1-\cos(4x)}{8}\]
+      </div>
+      <div class="fbox green">
+        <strong>Ejemplo:</strong> \(\int\cos^2 x\,dx\)<br><br>
+        \[= \int\frac{1+\cos(2x)}{2}\,dx = \frac{x}{2} + \frac{\sin(2x)}{4} + C\]
+      </div>
+    </div>
+  </div>
+
+  <!-- CASO 3 -->
+  <div class="accord" id="caso3">
+    <div class="accord-head" onclick="togAcc('caso3')">
+      <span class="accord-badge badge-a">Caso 3</span>
+      <span class="accord-title">Tangente y secante</span>
+      <span class="accord-arrow" id="caso3-arr">+</span>
+    </div>
+    <div class="accord-body" id="caso3-body">
+      <p>Para integrales del tipo \(\int\tan^n x\,dx\) y \(\int\sec^n x\,dx\). La estrategia es <strong>identificar derivadas conocidas</strong>:</p>
+      <ul style="color:var(--muted);line-height:2.2;margin:12px 0 12px 20px;">
+        <li>Si hay <code>sec²x</code> → es la derivada de <code>tan x</code> → usar u = tan x</li>
+        <li>Si hay <code>sec x · tan x</code> → es la derivada de <code>sec x</code> → usar u = sec x</li>
+        <li>Si hay <code>tan^n x</code> → usar <code>tan²x = sec²x − 1</code> para reducción recursiva</li>
+      </ul>
+      <div class="fbox teal">
+        <strong>Fórmula de reducción para tan^n:</strong><br><br>
+        \[\int\tan^n x\,dx = \frac{\tan^{n-1}x}{n-1} - \int\tan^{n-2}x\,dx\]
+      </div>
+      <div class="fbox green">
+        <strong>Ejemplo:</strong> \(\int\tan^2 x\,dx\)<br><br>
+        \[= \int(\sec^2x - 1)\,dx = \tan x - x + C\]
+      </div>
+      <p>Casos base: <code>∫tan x dx = ln|sec x| + C</code> &nbsp;&nbsp; <code>∫1 dx = x + C</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ S3: APLICACIONES ═══════════════════ -->
+<section class="section" id="s3">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">03</span>
+    <span class="eyebrow-label">Aplicaciones en Ingeniería</span>
+  </div>
+  <h2>Conexiones con el mundo real</h2>
+  <p class="section-lead">Las mismas técnicas matemáticas se aplican en contextos completamente distintos. Aquí los ejemplos directamente del material de estudio.</p>
+
+  <div class="g2">
+    <div class="card" style="border-top:3px solid var(--green);">
+      <div class="card-h">⚙️ Ingeniería Industrial</div>
+      <p>La vibración de una máquina se modela como <strong>V(t) = sin²(t)</strong>.</p>
+      <div class="fbox green">
+        \[\int_0^T \sin^2(t)\,dt = \text{Desgaste acumulado}\]
+      </div>
+      <p>El resultado de la integral representa el <strong>desgaste acumulado</strong> de la maquinaria, lo que permite <em>programar mantenimiento preventivo</em> en el momento preciso.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--purple);">
+      <div class="card-h">📊 Ciencia de Datos</div>
+      <p>El uso de una app se modela como <strong>f(t) = cos²(t)</strong>.</p>
+      <div class="fbox purple">
+        \[\int_0^T \cos^2(t)\,dt = \text{Uso acumulado}\]
+      </div>
+      <p>La integral mide el <strong>uso acumulado de la aplicación</strong>, permite detectar <em>picos de actividad</em> y ajustar la capacidad de servidores eficientemente.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--blue);">
+      <div class="card-h">🎮 Ingeniería Multimedia</div>
+      <p>En <strong>renderizado de animaciones VR</strong>, la integración de potencias trigonométricas optimiza el cálculo de la carga computacional de escenas con movimiento cíclico (rotaciones, oscilaciones de cámara).</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--amber);">
+      <div class="card-h">💻 Ingeniería de Software</div>
+      <p>Para <strong>balanceo de carga</strong>, integrales como \(\int\sin^3(t)\cos(t)\,dt\) modelan la distribución de peticiones HTTP en servidores a lo largo de ciclos de tráfico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ S4: ERRORES ═══════════════════ -->
+<section class="section" id="s4">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">04</span>
+    <span class="eyebrow-label">Errores Comunes</span>
+  </div>
+  <h2>Los 3 errores críticos que debes evitar</h2>
+  <p class="section-lead">Identificados directamente desde la documentación técnica. Evitarlos marca la diferencia entre un resultado correcto y uno incorrecto.</p>
+
+  <div class="callout error">
+    <span class="callout-icon">❌</span>
+    <div><strong>Error 1 — No identificar correctamente la paridad:</strong> Antes de resolver, verifica si cada exponente (m y n) es par o impar. Confundir el caso invalida el método completo desde el primer paso.</div>
+  </div>
+  <div class="callout error">
+    <span class="callout-icon">❌</span>
+    <div><strong>Error 2 — Olvidar separar el factor:</strong> En el Caso 1 (potencia impar), es <em>obligatorio</em> separar un factor de la función impar (ej: sin³x = sin²x · sinx). Sin este paso, la sustitución no funciona.</div>
+  </div>
+  <div class="callout error">
+    <span class="callout-icon">❌</span>
+    <div><strong>Error 3 — No simplificar antes de integrar:</strong> Aplicar la identidad pitagórica (sin²x = 1 − cos²x) pero no expandir el producto ni simplificar la expresión resultante. Siempre simplifica completamente <em>antes</em> de integrar.</div>
+  </div>
+
+  <div class="callout ok">
+    <span class="callout-icon">✅</span>
+    <div><strong>Checklist antes de resolver:</strong> (1) ¿Los exponentes son pares o impares? → elige el caso. (2) ¿Ya separé el factor? (si aplica). (3) ¿Apliqué la identidad correcta? (4) ¿Simplifiqué todo antes de integrar? (5) ¿Revertí la sustitución al final?</div>
+  </div>
+</section>
+
+<!-- ═══════════════════ S5: CUESTIONARIO ═══════════════════ -->
+<section class="section" id="s5">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">05</span>
+    <span class="eyebrow-label">Cuestionario de Repaso</span>
+  </div>
+  <h2>10 Preguntas de Respuesta Corta</h2>
+  <p class="section-lead">Basadas en el material. Lee la pregunta, elabora tu respuesta mentalmente y luego revela la respuesta oficial.</p>
+
+  <div id="repaso-wrap">
+    <!-- Las 10 preguntas del cuestionario original como acordeones con respuesta -->
+  </div>
+</section>
+
+<!-- ═══════════════════ S6: EJERCICIOS INTERACTIVOS ═══════════════════ -->
+<section class="section" id="s6">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">06</span>
+    <span class="eyebrow-label">Práctica Interactiva</span>
+  </div>
+  <h2>Ejercicios con Retroalimentación Inmediata</h2>
+  <p class="section-lead">12 ejercicios en 3 formatos distintos. Recibirás retroalimentación detallada en cada respuesta.</p>
+
+  <!-- ── PARTE A: Múltiple Opción ── -->
+  <h3 style="font-family:var(--serif);font-size:1.25rem;font-weight:700;margin-bottom:6px;">Parte A — Selección Múltiple</h3>
+  <p style="margin-bottom:24px;">Identifica la estrategia o el resultado correcto.</p>
+
+  <div class="q-progress">
+    <div class="q-dots" id="mc-dots"></div>
+    <span class="q-count" id="mc-count">0 / 6 respondidas</span>
+  </div>
+
+  <div id="mc-container"></div>
+
+  <!-- ── PARTE B: Completar la Fórmula ── -->
+  <hr class="divider">
+  <h3 style="font-family:var(--serif);font-size:1.25rem;font-weight:700;margin-bottom:6px;">Parte B — Completa la Fórmula</h3>
+  <p style="margin-bottom:24px;">Escribe el término que falta en cada identidad o resultado.</p>
+
+  <div id="fill-container"></div>
+
+  <!-- ── PARTE C: Pasos ordenados ── -->
+  <hr class="divider">
+  <h3 style="font-family:var(--serif);font-size:1.25rem;font-weight:700;margin-bottom:6px;">Parte C — Empareja: Caso con Estrategia</h3>
+  <p style="margin-bottom:24px;">Arrastra cada caso a su estrategia correcta.</p>
+  <div id="match-container"></div>
+
+  <!-- Score final -->
+  <div class="score-card" id="final-score">
+    <div class="score-label">Puntuación Final</div>
+    <div class="score-num" id="score-num">—</div>
+    <div class="score-msg" id="score-msg"></div>
+    <button class="retry-btn" onclick="resetAll()">🔄 Intentar de nuevo</button>
+  </div>
+  <button class="q-btn check" id="show-score-btn" style="display:none;margin-top:16px;" onclick="showScore()">Ver mi resultado final</button>
+</section>
+
+<!-- ═══════════════════ S7: TEMAS DE ENSAYO ═══════════════════ -->
+<section class="section" id="s7">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">07</span>
+    <span class="eyebrow-label">Temas de Ensayo</span>
+  </div>
+  <h2>Reflexión y Análisis Profundo</h2>
+  <p class="section-lead">5 temas para desarrollar pensamiento crítico. Escribe tu respuesta y usa la pista como guía de contenido mínimo esperado.</p>
+  <div id="essay-container"></div>
+</section>
+
+<!-- ═══════════════════ S8: GLOSARIO ═══════════════════ -->
+<section class="section" id="s8">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">08</span>
+    <span class="eyebrow-label">Glosario</span>
+  </div>
+  <h2>Términos Clave</h2>
+  <p class="section-lead">8 conceptos fundamentales del material de estudio. Pasa el cursor sobre cada tarjeta para resaltarla.</p>
+  <div class="glos-grid" id="glos-grid"></div>
+</section>
+
+</div><!-- /wrap -->
+
+<footer style="text-align:center;padding:32px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;">
+  Guía de Estudio Interactiva — Integración de Potencias Trigonométricas
+</footer>
+
+<script>
+// ═══════════════════ DATA ═══════════════════
+const REPASO = [
+  {q:"¿Qué tipo de fenómenos modelan las funciones trigonométricas en el cálculo aplicado?",
+   a:"Las funciones trigonométricas modelan fenómenos periódicos como señales, ondas y tráfico de datos, así como oscilaciones (vibraciones y comportamientos cíclicos) y patrones repetitivos en el tiempo o el espacio."},
+  {q:"En el contexto de potencias trigonométricas, ¿qué representan magnitudes como la intensidad acumulada o la energía?",
+   a:"Al elevar funciones trigonométricas a potencias, se modelan intensidades acumuladas, energías y promedios en ciclos, lo que resulta en integrales de la forma ∫sinᵐ(x)cosⁿ(x)dx."},
+  {q:"¿Cuál es la idea central del método para resolver integrales de potencias trigonométricas ante la falta de una fórmula única?",
+   a:"La idea clave es transformar la integral original mediante identidades trigonométricas. El objetivo es convertirla en una integral manejable, ya sea de tipo polinómica o mediante sustitución de variable."},
+  {q:"Describa la estrategia general para resolver el Caso 1, donde existe una potencia impar de seno o coseno.",
+   a:"La estrategia consiste en: (1) separar un factor de la función con potencia impar, (2) convertir el resto usando identidades pitagóricas, y (3) aplicar una sustitución de variable para transformarla en integral polinómica."},
+  {q:"¿Qué identidades se deben utilizar específicamente cuando ambas potencias de seno y coseno son pares (Caso 2)?",
+   a:"Se usan las identidades de reducción de potencias: sin²(x) = (1−cos(2x))/2 y cos²(x) = (1+cos(2x))/2."},
+  {q:"En el Caso 3 (tangente y secante), ¿qué relación se busca establecer para facilitar la integración?",
+   a:"Se busca identificar si existe un término sec²(x) —derivada de tan(x)— o un término sec(x)tan(x) —derivada de sec(x)— para proceder con la sustitución correspondiente."},
+  {q:"¿Cuál es la utilidad de la identidad sin(x)cos(x) = ½sin(2x) en la resolución de ejercicios?",
+   a:"Es útil para simplificar productos de potencias pares de seno y coseno antes de integrar. Permite reducir la expresión a una sola función trigonométrica de ángulo doble, facilitando el manejo de la potencia resultante."},
+  {q:"Mencione un ejemplo de aplicación en Ingeniería Industrial y qué representa el resultado de la integral.",
+   a:"En Ingeniería Industrial, se usa para modelar la vibración de una máquina mediante V(t) = sin²(t). El área bajo la curva representa el desgaste acumulado, lo que permite programar mantenimiento preventivo."},
+  {q:"¿Cómo contribuye el cálculo de integrales trigonométricas a la Ciencia de Datos en el contexto de una aplicación móvil?",
+   a:"Permite medir el uso acumulado de una aplicación mediante la integral de funciones como f(t) = cos²(t). Esto ayuda a detectar picos de actividad y ajustar la capacidad de los servidores eficientemente."},
+  {q:"Identifique tres de los errores críticos más comunes que se deben evitar al realizar estas integraciones.",
+   a:"Tres errores críticos son: (1) no identificar correctamente si la potencia es par o impar, (2) olvidar separar un factor en el caso de potencias impares, y (3) no realizar las sustituciones de forma adecuada o no simplificar antes de integrar."}
+];
+
+const MC_QUESTIONS = [
+  {
+    num:1, text:"¿Qué identidad es obligatoria usar en el Caso 1 (potencia impar de seno)?",
+    formula:null,
+    opts:["sin²x + cos²x = 1","sin²x = (1−cos 2x)/2","tan²x = sec²x − 1","sin x cos x = sin(2x)/2"],
+    correct:0,
+    explanation:{
+      ok:"¡Correcto! La identidad pitagórica sin²x + cos²x = 1 (despejada como sin²x = 1−cos²x o cos²x = 1−sin²x) permite convertir la potencia par restante después de separar el factor, convirtiendo todo en una función para la sustitución.",
+      fail:"La identidad correcta es la pitagórica base (sin²x + cos²x = 1). Se usa para reemplazar la potencia par restante: después de separar el factor impar, se convierte sin²x = 1−cos²x para que todo quede en cos(x) y se pueda hacer u = cos(x)."
+    }
+  },
+  {
+    num:2, text:"¿Cuál es la sustitución correcta para resolver ∫sin⁵x cos²x dx?",
+    formula:"\\int\\sin^5x\\cos^2x\\,dx",
+    opts:["u = sin x","u = cos x","u = sin²x","No necesita sustitución"],
+    correct:1,
+    explanation:{
+      ok:"¡Exacto! El exponente de seno (5) es impar → usamos u = cos x. Separamos sin⁵x = sin⁴x · sinx, convertimos sin⁴x = (1−cos²x)², y con u = cos x, du = −sin x dx, toda la integral se convierte en un polinomio en u.",
+      fail:"Como el exponente de seno es impar (5), el Caso 1 indica u = cos x. Se separa sin⁵x = sin⁴x · sinx, se convierte sin⁴x usando la identidad pitagórica, y con u = cos x queda una integral polinómica."
+    }
+  },
+  {
+    num:3, text:"Para ∫cos⁴x dx, ¿cuál es el primer paso correcto?",
+    formula:"\\int\\cos^4x\\,dx",
+    opts:["Separar un factor cos x y usar sin²x = 1−cos²x","Aplicar cos²x = (1+cos 2x)/2 directamente","Usar u = sin x como sustitución","Usar la identidad tan²x = sec²x − 1"],
+    correct:1,
+    explanation:{
+      ok:"¡Perfecto! Ambos exponentes son pares (m=0, n=4, ambos pares en sentido del caso), así que no podemos separar un factor. Debemos aplicar la identidad de reducción: cos²x = (1+cos 2x)/2, lo que da cos⁴x = [(1+cos 2x)/2]², y reducir de nuevo si aparece cos²(2x).",
+      fail:"Como n=4 es par (y no hay seno), el Caso 2 indica usar la identidad de reducción: cos²x = (1+cos 2x)/2. Se escribe cos⁴x = (cos²x)² = [(1+cos 2x)/2]² y se expande. Si aparece cos²(2x), se aplica la identidad de nuevo."
+    }
+  },
+  {
+    num:4, text:"¿Cuál es el resultado correcto de ∫sin²x dx?",
+    formula:"\\int\\sin^2x\\,dx",
+    opts:["x/2 − sin(2x)/4 + C","x/2 + sin(2x)/4 + C","−cos x + C","x − sin(2x)/2 + C"],
+    correct:0,
+    explanation:{
+      ok:"¡Correcto! Usando sin²x = (1−cos 2x)/2: ∫(1−cos 2x)/2 dx = x/2 − sin(2x)/4 + C. El signo negativo viene de que sin² usa el signo MENOS en su identidad de reducción.",
+      fail:"La respuesta es x/2 − sin(2x)/4 + C. Paso a paso: sin²x = (1−cos 2x)/2, entonces ∫(1−cos 2x)/2 dx = (1/2)∫1 dx − (1/2)∫cos(2x) dx = x/2 − sin(2x)/4 + C. Recuerda: seno lleva signo MENOS."
+    }
+  },
+  {
+    num:5, text:"En Ingeniería Industrial, si V(t) = sin²(t) modela la vibración de una máquina, ¿qué representa ∫₀ᵀ V(t) dt?",
+    formula:null,
+    opts:["La frecuencia máxima de vibración","El desgaste acumulado para programar mantenimiento","La velocidad instantánea de la máquina","El período natural de oscilación"],
+    correct:1,
+    explanation:{
+      ok:"¡Exacto! El área bajo la curva de V(t) = sin²(t) representa el desgaste acumulado de la maquinaria. Este valor permite a los ingenieros calcular en qué momento exacto se debe realizar el mantenimiento preventivo antes de una falla.",
+      fail:"La integral ∫₀ᵀ sin²(t) dt da el DESGASTE ACUMULADO de la máquina durante el intervalo [0,T]. La integral acumula el efecto de las vibraciones, y ese valor total se usa para determinar cuándo programar el mantenimiento preventivo."
+    }
+  },
+  {
+    num:6, text:"¿Cuál de estos NO es un error crítico al integrar potencias trigonométricas?",
+    formula:null,
+    opts:["Elegir u = cos x cuando el exponente de seno es impar","No identificar si la potencia es par o impar","Olvidar separar el factor en potencias impares","No simplificar la expresión antes de integrar"],
+    correct:0,
+    explanation:{
+      ok:"¡Muy bien! Elegir u = cos x cuando el exponente de seno es impar es exactamente LA ESTRATEGIA CORRECTA, no un error. Los tres errores críticos son: (1) no identificar la paridad, (2) olvidar separar el factor, y (3) no simplificar antes de integrar.",
+      fail:"La opción A es la ESTRATEGIA CORRECTA: cuando hay una potencia impar de seno, se usa u = cos x. Los errores críticos reales son los tres restantes: no identificar la paridad, olvidar separar el factor, y no simplificar antes de integrar."
+    }
+  }
+];
+
+const FILL_QUESTIONS = [
+  {
+    text:"Completa la identidad de reducción para el seno:",
+    prefix:"sin²x =",
+    suffix:"",
+    answer:"(1-cos(2x))/2",
+    aliases:["(1-cos2x)/2","1/2 - cos(2x)/2","1/2-cos2x/2"],
+    hint:"Recuerda: seno lleva signo MENOS. La fórmula general es (1 ± cos(2x))/2"
+  },
+  {
+    text:"Completa: para resolver ∫sin³x·cos²x dx, la sustitución adecuada es:",
+    prefix:"u =",
+    suffix:"",
+    answer:"cos x",
+    aliases:["cos(x)","cosx"],
+    hint:"El exponente de seno (3) es impar → la sustitución va en función del coseno"
+  },
+  {
+    text:"Completa la identidad pitagórica despejada para sin²x:",
+    prefix:"sin²x =",
+    suffix:"",
+    answer:"1 - cos²x",
+    aliases:["1-cos²x","1-cos^2x","1-cos2x"],
+    hint:"Parte de sin²x + cos²x = 1 y despeja sin²x"
+  },
+  {
+    text:"Completa la identidad de reducción de tangente:",
+    prefix:"tan²x =",
+    suffix:"",
+    answer:"sec²x - 1",
+    aliases:["sec2x-1","sec²x-1","sec^2(x)-1"],
+    hint:"Parte de tan²x + 1 = sec²x y despeja tan²x"
+  },
+  {
+    text:"El resultado de ∫cos²x dx usando la identidad de reducción es:",
+    prefix:"∫cos²x dx =",
+    suffix:"+ C",
+    answer:"x/2 + sin(2x)/4",
+    aliases:["x/2+sin(2x)/4","x/2 + sin2x/4"],
+    hint:"Usa cos²x = (1+cos 2x)/2, separa la integral y recuerda que ∫cos(2x)dx = sin(2x)/2"
+  },
+  {
+    text:"En Ciencia de Datos, la integral de f(t) = cos²(t) sobre un intervalo representa el:",
+    prefix:"",
+    suffix:"de la aplicación",
+    answer:"uso acumulado",
+    aliases:["uso acumulado","uso total","consumo acumulado"],
+    hint:"Piensa en qué mide la 'acumulación' de una función de actividad a lo largo del tiempo"
+  }
+];
+
+const MATCH_DATA = {
+  cases:[
+    "m impar (potencia impar de seno)",
+    "n impar (potencia impar de coseno)",
+    "m y n ambos pares",
+    "Integral de tan^n x"
+  ],
+  strategies:[
+    "Separar sin x, usar sin²=1−cos², sustituir u=cos(x)",
+    "Separar cos x, usar cos²=1−sin², sustituir u=sin(x)",
+    "Usar sin²=(1−cos2x)/2 y cos²=(1+cos2x)/2",
+    "Usar tan²=sec²−1, reducción recursiva del índice"
+  ],
+  correct:[0,1,2,3]
+};
+
+const ESSAY_DATA = [
+  {
+    num:1,
+    q:"Explique cómo la integración de potencias trigonométricas permite la optimización de procesos en Ingeniería Multimedia, específicamente en el renderizado de animaciones VR.",
+    hint:"Tu respuesta debe incluir: (1) qué tipo de funciones trigonométricas aparecen en el renderizado, (2) qué calcula la integral en ese contexto (energía luminosa, carga computacional, etc.), y (3) cómo el resultado optimiza el proceso (reducción de frames, ajuste de calidad adaptativa)."
+  },
+  {
+    num:2,
+    q:"Compare y contraste los métodos utilizados para potencias impares frente a potencias pares, justificando el uso de diferentes identidades en cada caso.",
+    hint:"Incluye: (1) por qué el Caso 1 funciona con separación de factor + identidad pitagórica, (2) por qué el Caso 2 requiere identidades de reducción (no se puede separar un factor), y (3) qué tienen en común ambos métodos (transformación a forma integrable)."
+  },
+  {
+    num:3,
+    q:"Discuta la importancia de las identidades pitagóricas como herramientas de transformación para convertir funciones trigonométricas en estructuras polinómicas integrables.",
+    hint:"Aborda: (1) qué hace una identidad pitagórica a la estructura de la integral, (2) por qué las integrales polinómicas son más manejables, y (3) da al menos dos ejemplos concretos de transformación."
+  },
+  {
+    num:4,
+    q:"Analice cómo el uso de integrales tipo ∫sin³(t)cos(t) dt puede influir en el balanceo de carga y la optimización de procesos en sistemas informáticos.",
+    hint:"Incluye: (1) qué modela esta función en el contexto de sistemas, (2) cómo se resuelve la integral (Caso 1), (3) cómo el resultado numérico se traduce en una decisión de capacidad de servidores."
+  },
+  {
+    num:5,
+    q:"Reflexione sobre cómo los errores comunes en la identificación de casos y la simplificación previa afectan la precisión de los modelos de ingeniería.",
+    hint:"Conecta cada error crítico (no identificar paridad, no separar factor, no simplificar) con una consecuencia concreta en un modelo de ingeniería: ¿qué decisión incorrecta podría tomar un ingeniero con un resultado erróneo?"
+  }
+];
+
+const GLOSARIO = [
+  {term:"Casos de integración",def:"Clasificación de las integrales trigonométricas basada en la paridad de sus exponentes: impares, pares, o combinaciones de tangente y secante."},
+  {term:"Desgaste acumulado",def:"Representación física del área bajo la curva de una función de vibración en maquinaria industrial, calculada mediante integración."},
+  {term:"Energía total",def:"Magnitud que representa el consumo o la transmisión total en un sistema, obtenida al integrar funciones de intensidad como sin²(t)."},
+  {term:"Fenómenos periódicos",def:"Eventos que se repiten en intervalos regulares, como ondas de radio, señales luminosas o tráfico de datos en una red."},
+  {term:"Identidades de reducción",def:"Fórmulas que permiten transformar potencias cuadráticas de seno y coseno en funciones lineales de ángulo doble para facilitar su integración."},
+  {term:"Identidades pitagóricas",def:"Relaciones fundamentales (ej. sin²x + cos²x = 1) utilizadas para intercambiar funciones trigonométricas elevadas al cuadrado."},
+  {term:"Sustitución de variable",def:"Técnica de integración que consiste en cambiar la variable original por una nueva (u) para simplificar la expresión a una forma estándar."},
+  {term:"Uso acumulado",def:"Medida de la actividad total de usuarios en un sistema de datos durante un intervalo de tiempo, modelada mediante funciones trigonométricas cuadráticas."}
+];
+
+// ═══════════════════ STATE ═══════════════════
+let mcAnswered = new Array(MC_QUESTIONS.length).fill(null);
+let fillAnswered = new Array(FILL_QUESTIONS.length).fill(null);
+let matchState = { placed:{} };
+
+// ═══════════════════ BUILD REPASO ═══════════════════
+function buildRepaso(){
+  const wrap = document.getElementById('repaso-wrap');
+  REPASO.forEach((item,i)=>{
+    const div = document.createElement('div');
+    div.className='accord';
+    div.id='rp'+i;
+    div.innerHTML=`
+      <div class="accord-head" onclick="togAcc('rp${i}')">
+        <span class="accord-badge badge-b">Pregunta ${i+1}</span>
+        <span class="accord-title">${item.q}</span>
+        <span class="accord-arrow" id="rp${i}-arr">+</span>
+      </div>
+      <div class="accord-body" id="rp${i}-body">
+        <div class="callout ok" style="margin:0;">
+          <span class="callout-icon">✅</span>
+          <div><strong>Respuesta:</strong> ${item.a}</div>
+        </div>
+      </div>`;
+    wrap.appendChild(div);
+  });
+}
+
+// ═══════════════════ BUILD MC ═══════════════════
+function buildMC(){
+  const cont = document.getElementById('mc-container');
+  const dotsWrap = document.getElementById('mc-dots');
+  cont.innerHTML=''; dotsWrap.innerHTML='';
+  MC_QUESTIONS.forEach((q,qi)=>{
+    // dot
+    const dot = document.createElement('div');
+    dot.className='qdot'; dot.id='dot-mc-'+qi;
+    dotsWrap.appendChild(dot);
+
+    const card = document.createElement('div');
+    card.className='qcard'; card.id='mc-card-'+qi;
+    const fmBox = q.formula ? `<div class="q-formula">\\(${q.formula}\\)</div>` : '';
+    const optsHtml = q.opts.map((o,oi)=>`
+      <div class="opt" id="mc-opt-${qi}-${oi}" onclick="selectOpt(${qi},${oi})">
+        <div class="opt-letter">${String.fromCharCode(65+oi)}</div>
+        <div class="opt-text">${o}</div>
+      </div>`).join('');
+    card.innerHTML=`
+      <div class="q-number">Pregunta ${q.num} de ${MC_QUESTIONS.length}</div>
+      <div class="q-text">${q.text}</div>
+      ${fmBox}
+      <div class="options">${optsHtml}</div>
+      <div>
+        <button class="q-btn check" id="mc-btn-${qi}" disabled onclick="checkMC(${qi})">Verificar</button>
+      </div>
+      <div class="feedback" id="mc-fb-${qi}">
+        <div class="feedback-title" id="mc-fb-title-${qi}"></div>
+        <div class="feedback-body" id="mc-fb-body-${qi}"></div>
+      </div>`;
+    cont.appendChild(card);
+  });
+  updateMCCount();
+  if(window.MathJax) MathJax.typesetPromise([cont]);
+}
+
+let mcSelected = new Array(MC_QUESTIONS.length).fill(null);
+function selectOpt(qi, oi){
+  if(mcAnswered[qi]!==null) return;
+  mcSelected[qi]=oi;
+  MC_QUESTIONS[qi].opts.forEach((_,j)=>{
+    const el=document.getElementById('mc-opt-'+qi+'-'+j);
+    el.classList.toggle('selected',j===oi);
+  });
+  document.getElementById('mc-btn-'+qi).disabled=false;
+}
+function checkMC(qi){
+  if(mcAnswered[qi]!==null) return;
+  const sel=mcSelected[qi];
+  if(sel===null) return;
+  const q=MC_QUESTIONS[qi];
+  const correct=sel===q.correct;
+  mcAnswered[qi]=correct;
+  // style options
+  q.opts.forEach((_,j)=>{
+    const el=document.getElementById('mc-opt-'+qi+'-'+j);
+    el.classList.add('disabled');
+    if(j===q.correct) el.classList.add('correct-opt');
+    else if(j===sel && !correct) el.classList.add('wrong-opt');
+  });
+  // feedback
+  const fb=document.getElementById('mc-fb-'+qi);
+  const fbt=document.getElementById('mc-fb-title-'+qi);
+  const fbb=document.getElementById('mc-fb-body-'+qi);
+  fb.className='feedback show '+(correct?'ok':'fail');
+  fbt.textContent=correct?'✅ ¡Correcto!':'❌ No es correcto';
+  fbb.textContent=correct?q.explanation.ok:q.explanation.fail;
+  // btn
+  document.getElementById('mc-btn-'+qi).disabled=true;
+  document.getElementById('mc-btn-'+qi).textContent=correct?'✓ Correcto':'✗ Incorrecto';
+  // dot
+  const dot=document.getElementById('dot-mc-'+qi);
+  dot.classList.remove('current');
+  dot.classList.add(correct?'done-ok':'done-fail');
+  dot.classList.add('pop');
+  updateMCCount();
+  checkShowScore();
+}
+function updateMCCount(){
+  const done=mcAnswered.filter(x=>x!==null).length;
+  document.getElementById('mc-count').textContent=`${done} / ${MC_QUESTIONS.length} respondidas`;
+}
+
+// ═══════════════════ BUILD FILL ═══════════════════
+function buildFill(){
+  const cont = document.getElementById('fill-container');
+  FILL_QUESTIONS.forEach((q,qi)=>{
+    const card=document.createElement('div');
+    card.className='qcard';card.id='fill-card-'+qi;
+    card.innerHTML=`
+      <div class="q-number">Completar ${qi+1} de ${FILL_QUESTIONS.length}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="fill-wrap">
+        ${q.prefix?`<span>${q.prefix}</span>`:''}
+        <input type="text" class="blank-input" id="fill-in-${qi}" placeholder="escribe aquí..." oninput="clearFillFb(${qi})">
+        ${q.suffix?`<span>${q.suffix}</span>`:''}
+      </div>
+      <div>
+        <button class="q-btn check" onclick="checkFill(${qi})">Verificar</button>
+      </div>
+      <div class="feedback" id="fill-fb-${qi}">
+        <div class="feedback-title" id="fill-fb-t-${qi}"></div>
+        <div class="feedback-body" id="fill-fb-b-${qi}"></div>
+      </div>`;
+    cont.appendChild(card);
+  });
+}
+function clearFillFb(qi){
+  const fb=document.getElementById('fill-fb-'+qi);
+  fb.className='feedback';
+  const inp=document.getElementById('fill-in-'+qi);
+  inp.classList.remove('correct-fill','wrong-fill');
+}
+function checkFill(qi){
+  const q=FILL_QUESTIONS[qi];
+  const inp=document.getElementById('fill-in-'+qi);
+  const val=inp.value.trim().toLowerCase().replace(/\s+/g,'');
+  const targets=[q.answer,...(q.aliases||[])].map(s=>s.toLowerCase().replace(/\s+/g,''));
+  const ok=targets.some(t=>val===t||val.includes(t)||t.includes(val));
+  fillAnswered[qi]=ok;
+  inp.classList.add(ok?'correct-fill':'wrong-fill');
+  const fb=document.getElementById('fill-fb-'+qi);
+  const fbt=document.getElementById('fill-fb-t-'+qi);
+  const fbb=document.getElementById('fill-fb-b-'+qi);
+  fb.className='feedback show '+(ok?'ok':'fail');
+  fbt.textContent=ok?'✅ ¡Correcto!':'❌ Revisa tu respuesta';
+  fbb.innerHTML=ok?`La respuesta <strong>${q.answer}</strong> es correcta. ¡Bien hecho!`:`La respuesta esperada es: <strong>${q.answer}</strong>. Pista: ${q.hint}`;
+  checkShowScore();
+}
+
+// ═══════════════════ BUILD MATCH ═══════════════════
+function buildMatch(){
+  const cont=document.getElementById('match-container');
+  const wrap=document.createElement('div');
+  wrap.className='match-wrap';
+
+  const cols=document.createElement('div');
+  cols.className='match-cols';
+
+  // Left: draggable cases
+  const leftDiv=document.createElement('div');
+  leftDiv.innerHTML=`<div class="match-col-h">Casos</div>`;
+  MATCH_DATA.cases.forEach((c,i)=>{
+    const el=document.createElement('div');
+    el.className='drag-item';el.id='drag-'+i;
+    el.draggable=true;el.textContent=c;
+    el.addEventListener('dragstart',e=>{
+      e.dataTransfer.setData('text/plain',i);
+      el.classList.add('dragging');
+    });
+    el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+    leftDiv.appendChild(el);
+  });
+
+  // Right: drop zones
+  const rightDiv=document.createElement('div');
+  rightDiv.innerHTML=`<div class="match-col-h">Estrategias</div>`;
+  MATCH_DATA.strategies.forEach((s,i)=>{
+    const zone=document.createElement('div');
+    zone.className='drop-zone';zone.id='zone-'+i;
+    zone.innerHTML=`<span class="def-text">${s}</span>`;
+    zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag-over');});
+    zone.addEventListener('dragleave',()=>zone.classList.remove('drag-over'));
+    zone.addEventListener('drop',e=>{
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      const dragIdx=parseInt(e.dataTransfer.getData('text/plain'));
+      // Remove from any previous zone
+      Object.entries(matchState.placed).forEach(([k,v])=>{
+        if(v===dragIdx) delete matchState.placed[k];
+      });
+      matchState.placed[i]=dragIdx;
+      refreshZones();
+    });
+    rightDiv.appendChild(zone);
+  });
+
+  cols.appendChild(leftDiv);cols.appendChild(rightDiv);
+  wrap.appendChild(cols);
+
+  const checkBtn=document.createElement('button');
+  checkBtn.className='q-btn check';checkBtn.textContent='Verificar emparejamiento';
+  checkBtn.onclick=checkMatch;
+  wrap.appendChild(checkBtn);
+
+  const fb=document.createElement('div');
+  fb.className='feedback';fb.id='match-fb';
+  fb.innerHTML='<div class="feedback-title" id="match-fb-t"></div><div class="feedback-body" id="match-fb-b"></div>';
+  wrap.appendChild(fb);
+
+  cont.appendChild(wrap);
+}
+function refreshZones(){
+  MATCH_DATA.strategies.forEach((_,i)=>{
+    const zone=document.getElementById('zone-'+i);
+    const placedIdx=matchState.placed[i];
+    if(placedIdx!==undefined){
+      zone.classList.add('filled');
+      zone.innerHTML=`<strong style="font-size:13px;color:var(--ink);">→ ${MATCH_DATA.cases[placedIdx]}</strong><span style="font-size:12px;color:var(--muted);margin-left:8px;">${MATCH_DATA.strategies[i]}</span>`;
+    } else {
+      zone.classList.remove('filled');
+      zone.innerHTML=`<span class="def-text">${MATCH_DATA.strategies[i]}</span>`;
+    }
+  });
+}
+function checkMatch(){
+  let score=0;
+  const results=[];
+  MATCH_DATA.strategies.forEach((_,i)=>{
+    const placed=matchState.placed[i];
+    const correct=MATCH_DATA.correct[i];
+    if(placed===correct){score++;results.push('✅');}
+    else results.push('❌');
+  });
+  const fb=document.getElementById('match-fb');
+  const fbt=document.getElementById('match-fb-t');
+  const fbb=document.getElementById('match-fb-b');
+  const allOk=score===MATCH_DATA.strategies.length;
+  fb.className='feedback show '+(allOk?'ok':'fail');
+  fbt.textContent=allOk?'✅ ¡Perfecto! Todo correcto.':'❌ Hay '+( MATCH_DATA.strategies.length-score)+' error(es)';
+  fbb.innerHTML=`${results.join(' ')} — <strong>${score}/${MATCH_DATA.strategies.length}</strong> correctas.<br>
+  Recordatorio: Caso impar de seno → u=cos(x) | Caso impar de coseno → u=sin(x) | Ambos pares → identidades de reducción | tan^n → tan²=sec²−1.`;
+  checkShowScore();
+}
+
+// ═══════════════════ BUILD ESSAY ═══════════════════
+function buildEssay(){
+  const cont=document.getElementById('essay-container');
+  ESSAY_DATA.forEach(e=>{
+    const card=document.createElement('div');
+    card.className='essay-card';
+    card.innerHTML=`
+      <div class="essay-num">Tema ${e.num}</div>
+      <div class="essay-q">${e.q}</div>
+      <textarea class="essay-ta" placeholder="Escribe tu análisis aquí..." rows="5"></textarea>
+      <div><button class="hint-btn" onclick="toggleHint(this)">💡 Ver puntos clave esperados</button></div>
+      <div class="essay-hint">${e.hint}</div>`;
+    cont.appendChild(card);
+  });
+}
+function toggleHint(btn){
+  const hint=btn.nextElementSibling;
+  const show=!hint.classList.contains('show');
+  hint.classList.toggle('show',show);
+  btn.textContent=show?'🔼 Ocultar pistas':'💡 Ver puntos clave esperados';
+}
+
+// ═══════════════════ BUILD GLOSARIO ═══════════════════
+function buildGlosario(){
+  const grid=document.getElementById('glos-grid');
+  GLOSARIO.forEach(g=>{
+    const card=document.createElement('div');
+    card.className='glos-card';
+    card.innerHTML=`<div class="glos-term">${g.term}</div><div class="glos-def">${g.def}</div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════════ SCORE ═══════════════════
+function checkShowScore(){
+  const mcDone=mcAnswered.every(x=>x!==null);
+  const fillDone=fillAnswered.every(x=>x!==null);
+  if(mcDone&&fillDone){
+    document.getElementById('show-score-btn').style.display='inline-block';
+  }
+}
+function showScore(){
+  const mcScore=mcAnswered.filter(x=>x===true).length;
+  const fillScore=fillAnswered.filter(x=>x===true).length;
+  const total=mcScore+fillScore;
+  const max=MC_QUESTIONS.length+FILL_QUESTIONS.length;
+  const pct=Math.round(total/max*100);
+  document.getElementById('score-num').textContent=pct+'%';
+  document.getElementById('score-msg').textContent=
+    pct>=90?'🎉 Excelente dominio del tema. ¡Estás listo para el examen!':
+    pct>=70?'👍 Buen trabajo. Repasa los errores señalados y vuelve a intentarlo.':
+    pct>=50?'📚 Continúa practicando. Revisa las secciones de teoría y vuelve a intentar.':
+    '🔁 Te recomendamos repasar la teoría completa antes de volver a practicar.';
+  const sc=document.getElementById('final-score');
+  sc.className='score-card show';
+  sc.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetAll(){
+  mcAnswered=new Array(MC_QUESTIONS.length).fill(null);
+  fillAnswered=new Array(FILL_QUESTIONS.length).fill(null);
+  mcSelected=new Array(MC_QUESTIONS.length).fill(null);
+  matchState={placed:{}};
+  buildMC();buildFill();buildMatch();
+  document.getElementById('final-score').className='score-card';
+  document.getElementById('show-score-btn').style.display='none';
+  if(window.MathJax) MathJax.typesetPromise();
+}
+
+// ═══════════════════ ACCORDION ═══════════════════
+function togAcc(id){
+  const body=document.getElementById(id+'-body');
+  const arr=document.getElementById(id+'-arr');
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  if(arr){arr.textContent=open?'+':'−';}
+  if(!open&&window.MathJax) MathJax.typesetPromise([body]);
+}
+
+// ═══════════════════ NAV ═══════════════════
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+const allSecs=['s1','s2','s3','s4','s5','s6','s7','s8'];
+const pills=document.querySelectorAll('.npill');
+window.addEventListener('scroll',()=>{
+  let cur='s1';
+  allSecs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=90)cur=id;});
+  pills.forEach((p,i)=>p.classList.toggle('active',i===allSecs.indexOf(cur)));
+  // progress bar
+  const h=document.documentElement;
+  const pct=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress-bar').style.width=pct+'%';
+});
+
+// ═══════════════════ INIT ═══════════════════
+window.addEventListener('load',()=>{
+  buildRepaso();
+  buildMC();
+  buildFill();
+  buildMatch();
+  buildEssay();
+  buildGlosario();
+  if(window.MathJax) MathJax.typesetPromise();
+});
+</script>
+</body>
+</html>
